@@ -3,11 +3,6 @@ public:
     int strStr(string haystack, string needle) {
         int n = haystack.length();
         int m = needle.length();
-        // if(n==m){
-        //     if(haystack == needle){
-        //         return 0;
-        //     }
-        // }
        for(int i=0;i<=n-m;i++){
         int j=0;
         
