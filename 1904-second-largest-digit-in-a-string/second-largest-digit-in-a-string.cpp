@@ -1,27 +1,22 @@
 class Solution {
 public:
     int secondHighest(string s) {
-        vector<int> temp;
-        vector<int> v;
+        int a = -1, b = -1;
 
-        for (int i = 0; i < s.size(); i++) {
-            if (isdigit(s[i])) {
-                temp.push_back(s[i] - '0');
+        for (char c : s) {
+            if (isdigit(c)) {
+                int x = c - '0';
+
+                if (x > a) {
+                    b = a;
+                    a = x;
+                }
+                else if (x < a && x > b) {
+                    b = x;
+                }
             }
         }
 
-        for (int x : temp) {
-            if (find(v.begin(), v.end(), x) == v.end()) {
-                v.push_back(x);
-            }
-        }
-
-        if (v.size() < 2) {
-            return -1;
-        }
-
-        sort(v.begin(), v.end());
-
-        return v[v.size() - 2];
+        return b;
     }
 };
